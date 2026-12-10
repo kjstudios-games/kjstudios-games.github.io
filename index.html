@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clutch 1v1 – Street 1on1 Basketball | KJ Studios Games</title>
+<meta name="description" content="Clutch 1v1 is a street 1-on-1 basketball game for Android. Break ankles, posterize rivals with cinematic dunks, unlock 12 ballers and hit the game-winner.">
+<meta property="og:title" content="Clutch 1v1 – Street 1on1 Basketball">
+<meta property="og:description" content="Break ankles, posterize your rivals and hit the game-winner. Free on Google Play.">
+<meta property="og:image" content="https://kjstudios-games.github.io/assets/og-image.jpg">
+<meta property="og:url" content="https://kjstudios-games.github.io/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b1230">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800;1,900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0b1230; --navy2:#111a44; --panel:#141e4d; --line:#233070;
+    --orange:#ff6a1a; --orange2:#ff8a3d; --cyan:#2ad4f0; --green:#5ef07a;
+    --text:#eef1ff; --muted:#a8b0d8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--navy);color:var(--text);font-family:Barlow,system-ui,sans-serif;font-size:17px;line-height:1.55;overflow-x:hidden}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .display{font-family:"Barlow Condensed",Impact,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+  .o{color:var(--orange)} .c{color:var(--cyan)}
+
+  /* background stripes, like the game's menus */
+  .stripes{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .stripes i{position:absolute;height:4px;width:140%;left:-20%;transform:rotate(-24deg);opacity:.85}
+  .stripes i:nth-child(1){background:var(--orange);bottom:12%}
+  .stripes i:nth-child(2){background:var(--cyan);bottom:16%;height:2px;opacity:.6}
+  .stripes i:nth-child(3){background:var(--cyan);top:8%;height:2px;opacity:.25}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,18,48,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .brand img{width:36px;height:36px;border-radius:9px}
+  .brand span{font-family:"Barlow Condensed";font-style:italic;font-weight:800;font-size:22px;letter-spacing:.02em}
+  .navlinks{display:flex;gap:26px;align-items:center}
+  .navlinks a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+  .navlinks a:hover{color:var(--text)}
+  @media(max-width:720px){.navlinks a:not(.btn){display:none}.brand span{font-size:18px}.brand img{width:30px;height:30px}}
+  .brand span,.btn{white-space:nowrap}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.04em;transform:skewX(-10deg);transition:transform .15s,filter .15s}
+  .btn > *{transform:skewX(10deg)}
+  .btn:hover{filter:brightness(1.1);transform:skewX(-10deg) translateY(-2px)}
+  .btn-play{background:var(--orange);color:#fff;padding:12px 26px 12px 20px;font-size:22px;box-shadow:0 6px 0 #b8430a,0 14px 30px rgba(255,106,26,.35)}
+  .btn-play small{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.9;line-height:1}
+  .btn-play b{display:block;font-size:26px;line-height:1;font-weight:900}
+  .btn-play svg{width:28px;height:28px}
+  .btn-ghost{border:2px solid var(--cyan);color:var(--cyan);padding:12px 22px;font-size:20px}
+  .btn-sm{background:var(--orange);color:#fff;padding:7px 16px;font-size:16px}
+
+  /* hero */
+  .hero{position:relative;padding:72px 0 96px;background:
+      radial-gradient(1000px 500px at 85% 20%,rgba(42,212,240,.14),transparent 60%),
+      radial-gradient(800px 500px at 10% 90%,rgba(255,106,26,.16),transparent 60%),
+      linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);overflow:hidden}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-block;background:var(--cyan);color:var(--navy);font-family:"Barlow Condensed";font-style:italic;font-weight:800;letter-spacing:.14em;font-size:15px;padding:4px 14px;transform:skewX(-12deg);margin-bottom:18px}
+  .eyebrow span{display:inline-block;transform:skewX(12deg)}
+  .hero h1{font-size:clamp(68px,10vw,132px);text-shadow:0 6px 0 rgba(0,0,0,.35)}
+  .hero h1 .o{color:var(--orange)}
+  .hero .tag{font-family:"Barlow Condensed";font-style:italic;font-weight:700;color:var(--cyan);letter-spacing:.22em;font-size:20px;margin:6px 0 22px}
+  .hero p.lead{font-size:19px;color:var(--muted);max-width:520px;margin-bottom:30px}
+  .cta{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+  .meta{margin-top:22px;color:var(--muted);font-size:14px;letter-spacing:.04em}
+  .meta b{color:var(--green);font-weight:600}
+  .hero-art{position:relative}
+  .hero-art .frame{position:relative;border:3px solid var(--orange);transform:perspective(1200px) rotateY(-10deg) rotateZ(1.5deg);box-shadow:-18px 22px 0 rgba(42,212,240,.25),0 30px 60px rgba(0,0,0,.5)}
+  .hero-art .badge{position:absolute;left:-26px;bottom:-30px;width:120px;border-radius:26px;box-shadow:0 16px 40px rgba(0,0,0,.5);transform:rotate(-8deg);border:3px solid var(--navy)}
+  @media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero-art{margin-top:10px}.hero-art .badge{width:90px;left:-8px}}
+
+  /* sections */
+  section{position:relative;padding:90px 0}
+  .head{margin-bottom:40px}
+  .head h2{font-size:clamp(44px,6vw,72px);display:inline-block;position:relative;padding-left:22px}
+  .head h2::before{content:"";position:absolute;left:0;top:6%;bottom:8%;width:7px;background:var(--orange);transform:skewX(-12deg)}
+  .head p{color:var(--cyan);font-family:"Barlow Condensed";font-style:italic;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:18px;padding-left:24px;margin-top:4px}
+
+  /* trailer */
+  .trailer{background:var(--navy2)}
+  .video{position:relative;border:3px solid var(--cyan);box-shadow:14px 14px 0 rgba(255,106,26,.5);background:#000}
+  .video video{width:100%;display:block;aspect-ratio:16/9}
+
+  /* features */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
+  .card{background:linear-gradient(160deg,var(--panel),#0f1740);border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+  .card:hover{transform:translateY(-4px);border-color:var(--orange)}
+  .card img{aspect-ratio:16/9;object-fit:cover;width:100%;border-bottom:2px solid var(--orange)}
+  .card .body{padding:18px 20px 22px}
+  .card h3{font-family:"Barlow Condensed";font-style:italic;font-weight:900;text-transform:uppercase;font-size:30px;line-height:1;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:16px}
+  .num{position:absolute;top:10px;right:12px;font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:22px;color:#fff;background:var(--orange);padding:0 10px;transform:skewX(-12deg)}
+
+  /* extras strip */
+  .extras{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+  @media(max-width:800px){.extras{grid-template-columns:repeat(2,1fr)}}
+  .extra{border-left:4px solid var(--cyan);background:rgba(42,212,240,.06);padding:14px 16px}
+  .extra b{display:block;font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:34px;line-height:1;color:var(--cyan)}
+  .extra span{color:var(--muted);font-size:15px}
+
+  /* gallery */
+  .gallery{background:var(--navy2)}
+  .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}
+  .strip::-webkit-scrollbar{height:8px}.strip::-webkit-scrollbar-thumb{background:var(--orange)}.strip::-webkit-scrollbar-track{background:var(--line)}
+  .strip button{flex:0 0 min(560px,84vw);scroll-snap-align:start;border:2px solid var(--line);padding:0;background:none;cursor:zoom-in;transition:border-color .2s}
+  .strip button:hover{border-color:var(--cyan)}
+  .lightbox{position:fixed;inset:0;background:rgba(5,8,24,.93);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-height:90vh;border:3px solid var(--orange)}
+
+  /* final cta */
+  .final{text-align:center;overflow:hidden;background:
+      radial-gradient(700px 300px at 50% 100%,rgba(255,106,26,.25),transparent 70%),var(--navy)}
+  .final h2{font-size:clamp(52px,8vw,104px);margin-bottom:10px}
+  .final p{color:var(--muted);margin-bottom:34px;font-size:19px}
+  .final .cta{justify-content:center}
+
+  /* studio + footer */
+  .studio{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:var(--panel);border:1px solid var(--line);padding:28px}
+  .studio img{width:96px;border-radius:22px}
+  .studio h3{font-family:"Barlow Condensed";font-style:italic;font-weight:900;font-size:34px;text-transform:uppercase;line-height:1}
+  .studio p{color:var(--muted);margin-top:6px}
+  footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px}
+  footer a{color:var(--cyan);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .legal{width:100%;font-size:12px;opacity:.7}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon-512.png" alt=""><span>KJ STUDIOS <span class="o">GAMES</span></span></a>
+    <div class="navlinks">
+      <a href="#trailer">Trailer</a>
+      <a href="#features">Features</a>
+      <a href="#screens">Screens</a>
+      <a href="https://sites.google.com/view/clutch1v1privacypolicy">Privacy</a>
+      <a class="btn btn-sm" href="https://play.google.com/store/apps/details?id=com.kjstudios.clutch1v1"><span>Get the game</span></a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="stripes"><i></i><i></i><i></i></div>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span>NEW · FREE ON ANDROID</span></div>
+      <h1 class="display">Clutch <span class="o">1v1</span></h1>
+      <div class="tag">STREET 1ON1 BASKETBALL</div>
+      <p class="lead">Take your matchup to the blacktop. Break ankles with crossovers and step-backs, posterize your rivals with cinematic dunks, and hit the game-winner when it matters most.</p>
+      <div class="cta">
+        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.kjstudios.clutch1v1" aria-label="Get Clutch 1v1 on Google Play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+        <a class="btn btn-ghost" href="#trailer"><span>▶ Watch trailer</span></a>
+      </div>
+      <div class="meta"><b>●</b> First to 11 · Make-it-take-it · No rebounds</div>
+    </div>
+    <div class="hero-art">
+      <div class="frame"><img src="assets/shot_02_dunk_cam.jpg" alt="A player dunking with the cinematic dunk camera in Clutch 1v1"></div>
+      <img class="badge" src="assets/icon-512.png" alt="Clutch 1v1 app icon">
+    </div>
+  </div>
+</header>
+
+<section class="trailer" id="trailer">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Watch the <span class="o">trailer</span></h2><p>Real gameplay · Captured in-game</p></div>
+    <div class="video">
+      <video controls preload="none" playsinline poster="assets/trailer-poster.jpg">
+        <source src="assets/trailer.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Own the <span class="o">court</span></h2><p>Everything you need for a street 1on1</p></div>
+    <div class="grid">
+      <div class="card"><span class="num">01</span><img src="assets/shot_01_game_winner.jpg" alt="" loading="lazy">
+        <div class="body"><h3>Green or miss</h3><p>Time your release on the shot meter. Hit the green window and it's cash — pull-ups, fadeaways, floaters, hooks and bank shots.</p></div></div>
+      <div class="card"><span class="num">02</span><img src="assets/shot_04_break_ankles.jpg" alt="" loading="lazy">
+        <div class="body"><h3>Break ankles</h3><p>Crossovers, step-backs, pump fakes and skill moves on the MOVES stick. Shake your defender and leave them on the floor.</p></div></div>
+      <div class="card"><span class="num">03</span><img src="assets/shot_06_signature_dunks.jpg" alt="" loading="lazy">
+        <div class="body"><h3>Signature dunks</h3><p>Unlock tomahawks, reverses and more, build your own dunk package, and watch every slam in the cinematic dunk cam.</p></div></div>
+      <div class="card"><span class="num">04</span><img src="assets/shot_05_unlock_ballers.jpg" alt="" loading="lazy">
+        <div class="body"><h3>12 ballers</h3><p>Slashers, snipers and lockdown defenders, each with their own style and their own upgrades. Find your main.</p></div></div>
+      <div class="card"><span class="num">05</span><img src="assets/shot_07_campaign.jpg" alt="" loading="lazy">
+        <div class="body"><h3>Campaign mode</h3><p>Beat every rival across two arenas — the Red Room and the Gold Arena — and take down the bosses waiting at the end.</p></div></div>
+      <div class="card"><span class="num">06</span><img src="assets/shot_08_level_up.jpg" alt="" loading="lazy">
+        <div class="body"><h3>Level up</h3><p>Earn coins, upgrade shooting, defense, speed, handles and finishing, and climb from rookie to legend.</p></div></div>
+    </div>
+    <div class="extras">
+      <div class="extra"><b>27</b><span>Google Play Games achievements</span></div>
+      <div class="extra"><b>Daily</b><span>Challenges and login rewards</span></div>
+      <div class="extra"><b>Replay</b><span>Slow-mo replays of every game-winner</span></div>
+      <div class="extra"><b>Cloud</b><span>Progress saved with Play Games</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="screens">
+  <div class="wrap">
+    <div class="head"><h2 class="display">Screen<span class="o">shots</span></h2><p>Tap to enlarge</p></div>
+    <div class="strip" id="strip">
+      <button><img src="assets/shot_01_game_winner.jpg" alt="Hit the game-winner" loading="lazy"></button>
+      <button><img src="assets/shot_02_dunk_cam.jpg" alt="Cinematic dunk cam" loading="lazy"></button>
+      <button><img src="assets/shot_03_one_on_one.jpg" alt="One on one" loading="lazy"></button>
+      <button><img src="assets/shot_04_break_ankles.jpg" alt="Break ankles" loading="lazy"></button>
+      <button><img src="assets/shot_05_unlock_ballers.jpg" alt="Unlock 12 ballers" loading="lazy"></button>
+      <button><img src="assets/shot_06_signature_dunks.jpg" alt="Signature dunks" loading="lazy"></button>
+      <button><img src="assets/shot_07_campaign.jpg" alt="Campaign mode" loading="lazy"></button>
+      <button><img src="assets/shot_08_level_up.jpg" alt="Level up" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="stripes"><i></i><i></i></div>
+  <div class="wrap" style="position:relative">
+    <h2 class="display">Be <span class="o">clutch.</span></h2>
+    <p>Free to play on Android.</p>
+    <div class="cta">
+      <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.kjstudios.clutch1v1" aria-label="Get Clutch 1v1 on Google Play">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></svg>
+        <span><small>Get it on</small><b>Google Play</b></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:10px">
+  <div class="wrap">
+    <div class="studio">
+      <img src="assets/icon-512.png" alt="">
+      <div>
+        <h3>KJ Studios <span class="o">Games</span></h3>
+        <p>An independent game studio from India, run by developer Kevin Jacob Stanly. Clutch 1v1 is our first game.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KJ Studios Games</span>
+    <span><a href="https://sites.google.com/view/clutch1v1privacypolicy">Privacy Policy</a> · <a href="https://play.google.com/store/apps/details?id=com.kjstudios.clutch1v1">Google Play</a></span>
+    <span class="legal">Google Play is a trademark of Google LLC.</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+<script>
+  const lb=document.getElementById('lb'), lbImg=lb.querySelector('img');
+  document.querySelectorAll('#strip button').forEach(b=>b.addEventListener('click',()=>{
+    const i=b.querySelector('img'); lbImg.src=i.src; lbImg.alt=i.alt; lb.classList.add('open');
+  }));
+  lb.addEventListener('click',()=>lb.classList.remove('open'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+</script>
+</body>
+</html>
